@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    background-color: #050d0a;
+    color: #f5f5f4;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    touch-action: manipulation;
+  }
+}
+
+/* Modo Nitidez Máxima: remove 100% de backdrop-filter em todo o app */
+.no-blur-mode *,
+.no-blur-mode *::before,
+.no-blur-mode *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.jungle-bg {
+  background-color: #050d0a;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(6, 78, 59, 0.22), transparent 45%),
+    linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, auto, 32px 32px, 32px 32px;
+}
+
+.racing-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.14),
+    rgba(245, 158, 11, 0.14) 10px,
+    rgba(16, 185, 129, 0.06) 10px,
+    rgba(16, 185, 129, 0.06) 20px
+  );
+}
+
+@keyframes countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-countdown-pop {
+  animation: countdown-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drift-feedback-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.1);
+  }
+  32% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+}
+
+.animate-drift-pop {
+  animation: drift-feedback-pop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes combat-feed-toast {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.92);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+}
+
+.animate-combat-feed {
+  animation: combat-feed-toast 2.6s ease-out forwards;
+}
+
+@keyframes speed-lines-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+.animate-speed-lines {
+  animation: speed-lines-pulse 0.24s ease-in-out infinite;
+}
+
+@keyframes speed-lines-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.animate-speed-lines {
+  animation: speed-lines-pulse 0.24s linear infinite;
+}
+
+/* Barra de rolagem sutil para listas em desktop */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(12, 24, 19, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.55);
+}
